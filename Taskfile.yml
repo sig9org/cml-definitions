@@ -360,6 +360,19 @@ tasks:
         vars:
           IMG_VER: "10.6.4.M"
 
+  # Rocky Linux
+
+  rocky:
+    desc: "Rocky Linux (Node)"
+    cmds:
+      - uv run cml definitions nodes import -f definitions/rocky/node/rocky.yaml
+
+  rocky-9.9-20261112.0:
+    desc: "Rocky Linux 9.9-20261112.0"
+    cmds:
+      - uv run cml definitions images import image-file -f {{.DOC_ROOT}}/rocky/Rocky-9-GenericCloud-Base-9.9-20261112.0.x86_64.qcow2
+      - uv run cml definitions images import definition -f definitions/rocky/image/rocky-9-9-20261112-0.yaml
+
   # Stormshield Network Security Elastic Virtual Appliance
 
   sns-eva:
