@@ -1,0 +1,7 @@
+id: rocky-8-10-20240528-0
+label: Rocky Linux 8.10 20240528.0
+description: Rocky Linux 8.10 20240528.0
+node_definition_id: rocky
+disk_image: Rocky-8-GenericCloud-Base-8.10-20240528.0.x86_64.qcow2
+read_only: false
+schema_version: 0.0.1

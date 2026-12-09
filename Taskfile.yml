@@ -367,6 +367,12 @@ tasks:
     cmds:
       - uv run cml definitions nodes import -f definitions/rocky/node/rocky.yaml
 
+  rocky-8.10-20240528.0:
+    desc: "Rocky Linux 8.10-20240528.0"
+    cmds:
+      - uv run cml definitions images import image-file -f {{.DOC_ROOT}}/rocky/Rocky-8-GenericCloud-Base-8.10-20240528.0.x86_64.qcow2
+      - uv run cml definitions images import definition -f definitions/rocky/image/rocky-8-10-20240528-0.yaml
+
   rocky-9.9-20261112.0:
     desc: "Rocky Linux 9.9-20261112.0"
     cmds:
