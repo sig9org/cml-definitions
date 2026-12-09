@@ -1,5 +1,5 @@
 #
-# Ubuntu node definition (cloud image, using cloud-init)
+# Rocky Linux node definition (cloud image, using cloud-init)
 #
 
 id: rocky
@@ -9,6 +9,9 @@ sim:
     libvirt_domain_driver: kvm
     disk_driver: virtio
     nic_driver: virtio
+    video:
+      memory: 16
+      model: vga
     ram: 2048
     cpus: 1
     data_volume: 0
@@ -63,37 +66,29 @@ configuration:
           network:
             version: 2
             ethernets:
-              ens2:
+              eth0:
                 dhcp4: true
         editable: true
 device:
   interfaces:
-    # 8 should be enough, they are called ens2, ens3, ...
-    # however, those are PCI bus/slot numbers. I guess they are
-    # not static. Depends what device goes before '2'
+    # The image uses net.ifnames=0, so interfaces are named eth0, eth1, ...
     physical:
-      - ens2
-      - ens3
-      - ens4
-      - ens5
-      - ens6
-      - ens7
-      - ens8
-      - ens9
+      - eth0
+      - eth1
+      - eth2
+      - eth3
+      - eth4
+      - eth5
+      - eth6
+      - eth7
     has_loopback_zero: false
     default_count: 1
     serial_ports: 1
 boot:
   timeout: 180
-  # seems that without proper meta-data the hostname is not
-  # correctly set at initial boot. It is 'rocky'. Also, the
-  # first line is not seen at first boot. Only at second
-  # boot, the correct hostname plus the 'reached target' is
-  # will be set / shown on the console.
   completed:
-    - Cloud-init target
-    - Welcome to Ubuntu
-    - running 'modules:final' at
+    - 'login:'
+  uses_regex: false
 pyats:
   os: linux
 ui:
