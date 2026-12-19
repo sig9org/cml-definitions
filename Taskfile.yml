@@ -360,6 +360,13 @@ tasks:
         vars:
           IMG_VER: "10.6.4.M"
 
+  nxosv9300_10_7_1:
+    desc: "NX-OS 9300v 10.7.1"
+    cmds:
+      - task: nxosv9300-image
+        vars:
+          IMG_VER: "10.7.1"
+
   # Rocky Linux
 
   rocky:
